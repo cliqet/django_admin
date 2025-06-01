@@ -17,6 +17,8 @@ from rest_framework.response import Response
 from rest_framework.serializers import Serializer
 
 from backend.global_actions import ACTION_FUNCS
+from backend.settings.app_list import APP_LIST_CONFIG_OVERRIDE
+from backend.settings.constants import DASHBOARD_URL_PREFIX
 from django_admin.decorators import has_model_permission
 from django_admin.docs.docs import (
     ADD_CHANGE_MODEL_RECORD_ERROR_DOC,
@@ -51,8 +53,7 @@ from services.queue_service import (
     requeue_jobs,
 )
 
-from .configuration import APP_LIST_CONFIG_OVERRIDE
-from .constants import DASHBOARD_URL_PREFIX, ModelField
+from .constants import ModelField
 from .data_transform import transform_dict_to_camel_case
 from .serializers import (
     AdminAppSerializer,

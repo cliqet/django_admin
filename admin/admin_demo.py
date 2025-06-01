@@ -1,11 +1,11 @@
 from django.contrib import admin
 
 from backend.settings.base import IS_DEMO_MODE
+from backend.settings.constants import DASHBOARD_URL_PREFIX
 from django_admin.admin.admin_main import (
     BaseCustomInline,
     BaseModelAdmin,
 )
-from django_admin.constants import DASHBOARD_URL_PREFIX
 from django_admin.models.models_demo import (
     Classification,
     Country,

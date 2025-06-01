@@ -1,6 +1,6 @@
 from django.urls import reverse
 
-from django_admin.constants import DASHBOARD_URL_PREFIX
+from backend.settings.constants import DASHBOARD_URL_PREFIX
 
 
 def test_get_apps_non_admin(api_client, non_admin_token):
