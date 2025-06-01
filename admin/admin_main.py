@@ -7,7 +7,6 @@ from rest_framework_simplejwt.token_blacklist.models import (
     OutstandingToken,
 )
 
-from backend.settings.base import IS_DEMO_MODE
 from django_admin.constants import LIST_PAGE_COUNT
 from django_admin.utils_models import get_model
 
@@ -17,21 +16,6 @@ LogEntry.admin_serializer = 'django_admin.serializers.AdminLogEntrySerializer'
 Group.admin_serializer = 'django_admin.serializers.AdminGroupSerializer'
 BlacklistedToken.admin_serializer = 'django_admin.serializers.AdminBlacklistedTokenSerializer'
 OutstandingToken.admin_serializer = 'django_admin.serializers.AdminOutstandingTokenSerializer'
-
-
-class CUSTOM_ACTIONS:
-    """
-        Define all custom action names here
-    """
-    # Automatically applied to all models
-    DELETE_LISTVIEW = 'delete'
-
-    # Put individual actions for models here
-
-
-# For demo only and can be deleted
-if IS_DEMO_MODE:
-    CUSTOM_ACTIONS.COPY_DEMO_MODEL = 'copy_demo_model'
 
 
 class BaseModelAdmin(admin.ModelAdmin):
@@ -56,14 +40,14 @@ class BaseModelAdmin(admin.ModelAdmin):
     ordering = []
     fieldsets = ()
     autocomplete_fields = []
+    custom_inlines = []
 
     # Extend these
     readonly_fields = ['created_at', 'updated_at']
     custom_actions = [{
-        'func': CUSTOM_ACTIONS.DELETE_LISTVIEW,
+        'func': 'delete',
         'label': 'Delete selected records'
     }]
-    custom_inlines = []
 
     # A prefix custom route to use for the change link. A /<pk>/change will 
     # be appended. Do not put a trailing slash

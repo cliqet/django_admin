@@ -2,7 +2,6 @@ from django.contrib import admin
 
 from backend.settings.base import IS_DEMO_MODE
 from django_admin.admin.admin_main import (
-    CUSTOM_ACTIONS,
     BaseCustomInline,
     BaseModelAdmin,
 )
@@ -19,7 +18,7 @@ from django_admin.models.models_demo import (
 if IS_DEMO_MODE:
     demo_action = [
         {
-            'func': CUSTOM_ACTIONS.COPY_DEMO_MODEL,
+            'func': 'copy_demo_model',
             'label': 'Copy Demo Model'
         }
     ]

@@ -1,6 +1,5 @@
 from django.urls import reverse
 
-from django_admin.actions import CUSTOM_ACTIONS
 from django_admin.constants import DASHBOARD_URL_PREFIX
 
 
@@ -479,7 +478,7 @@ def test_custom_action_delete_non_admin(api_client, non_admin_token):
     response = client.post(
         reverse(
             'custom_action_view', 
-            kwargs={'app_label': 'django_admin', 'model_name': 'demomodel', 'func': CUSTOM_ACTIONS.DELETE_LISTVIEW}
+            kwargs={'app_label': 'django_admin', 'model_name': 'demomodel', 'func': 'delete'}
         ),
         data=data,
         format='json',
@@ -496,7 +495,7 @@ def test_custom_action_delete_admin_invalid_payload(api_client, superuser_token)
     response = client.post(
         reverse(
             'custom_action_view', 
-            kwargs={'app_label': 'django_admin', 'model_name': 'demomodel', 'func': CUSTOM_ACTIONS.DELETE_LISTVIEW}
+            kwargs={'app_label': 'django_admin', 'model_name': 'demomodel', 'func': 'delete'}
         ),
         data=data,
         format='json',
@@ -511,7 +510,7 @@ def test_custom_action_delete_admin_invalid_payload(api_client, superuser_token)
     response = client.post(
         reverse(
             'custom_action_view', 
-            kwargs={'app_label': 'django_admin', 'model_name': 'demomodel', 'func': CUSTOM_ACTIONS.DELETE_LISTVIEW}
+            kwargs={'app_label': 'django_admin', 'model_name': 'demomodel', 'func': 'delete'}
         ),
         data=data,
         format='json',
@@ -528,7 +527,7 @@ def test_custom_action_delete_admin_no_permission(api_client, limited_admin_toke
     response = client.post(
         reverse(
             'custom_action_view', 
-            kwargs={'app_label': 'django_admin', 'model_name': 'demomodel', 'func': CUSTOM_ACTIONS.DELETE_LISTVIEW}
+            kwargs={'app_label': 'django_admin', 'model_name': 'demomodel', 'func': 'delete'}
         ),
         data=data,
         format='json',
@@ -545,7 +544,7 @@ def test_custom_action_delete_admin_valid_delete(api_client, superuser_token):
     response = client.post(
         reverse(
             'custom_action_view', 
-            kwargs={'app_label': 'django_admin', 'model_name': 'demomodel', 'func': CUSTOM_ACTIONS.DELETE_LISTVIEW}
+            kwargs={'app_label': 'django_admin', 'model_name': 'demomodel', 'func': 'delete'}
         ),
         data=data,
         format='json',

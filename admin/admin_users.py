@@ -9,8 +9,8 @@ class CustomUserAdmin(BaseUserAdmin, BaseModelAdmin):
     readonly_fields = BaseModelAdmin.readonly_fields + ['uid']
     list_filter = []
     list_display = ['uid', 'email']
-    search_fields = []
-    search_help_text = 'Search by'
+    search_fields = ['email']
+    search_help_text = 'Search by email'
     ordering = []
     filter_horizontal = ['groups']
 

@@ -2,20 +2,13 @@ from django.db import transaction
 from rest_framework import status
 from rest_framework.response import Response
 
-from backend.settings.base import IS_DEMO_MODE
-from django_admin.admin.admin_main import CUSTOM_ACTIONS
 from django_admin.utils_models import get_model
 
 from .permissions import has_user_permission
 from .utils import copy_record
 
-"""
-DEFINE CUSTOM ACTIONS HERE.
-Your custom actions should provide a custom response
-"""
 
-
-def delete_listview(request, app_label: str, model_name: str, pk_list: list[str]) -> dict:
+def delete_listview(request, app_label: str, model_name: str, pk_list: list[str]) -> Response:
     with transaction.atomic():
         model = get_model(f'{app_label}.{model_name}')
 
@@ -31,13 +24,7 @@ def delete_listview(request, app_label: str, model_name: str, pk_list: list[str]
         },status=status.HTTP_202_ACCEPTED)
 
 
-# Define custom action functions here for invocation
-ACTIONS = {
-    CUSTOM_ACTIONS.DELETE_LISTVIEW: delete_listview,
-}
-
-# For DEMO only and can be deleted
-def copy_demo_model(request, app_label: str, model_name: str, pk_list: list[str]) -> dict:
+def copy_demo_model(request, app_label: str, model_name: str, pk_list: list[str]) -> Response:
     from uuid import uuid4
 
     with transaction.atomic():
@@ -78,6 +65,3 @@ def copy_demo_model(request, app_label: str, model_name: str, pk_list: list[str]
                 'message': html_error_message
             },status=status.HTTP_422_UNPROCESSABLE_ENTITY)
 
-
-if IS_DEMO_MODE:
-    ACTIONS[CUSTOM_ACTIONS.COPY_DEMO_MODEL] = copy_demo_model

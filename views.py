@@ -16,6 +16,7 @@ from rest_framework.pagination import LimitOffsetPagination
 from rest_framework.response import Response
 from rest_framework.serializers import Serializer
 
+from backend.global_actions import ACTION_FUNCS
 from django_admin.decorators import has_model_permission
 from django_admin.docs.docs import (
     ADD_CHANGE_MODEL_RECORD_ERROR_DOC,
@@ -50,7 +51,6 @@ from services.queue_service import (
     requeue_jobs,
 )
 
-from .actions import ACTIONS
 from .configuration import APP_LIST_CONFIG_OVERRIDE
 from .constants import DASHBOARD_URL_PREFIX, ModelField
 from .data_transform import transform_dict_to_camel_case
@@ -806,6 +806,9 @@ def get_model_listview(request, app_label: str, model_name: str):
         )
     except Exception as e:
         log.error(f'Error getting paginated model listview: {e}')
+        import traceback
+        traceback.print_exc()
+
         return Response(
             None,
             status=status.HTTP_400_BAD_REQUEST
@@ -834,7 +837,7 @@ def custom_action_view(request, app_label: str, model_name: str, func: str):
             }, status=status.HTTP_400_BAD_REQUEST)
 
         # Call custom action based on func name
-        action_response = ACTIONS[func](request, app_label, model_name, pk_list)
+        action_response = ACTION_FUNCS[func](request, app_label, model_name, pk_list)
 
         return action_response
     except Exception as e:
