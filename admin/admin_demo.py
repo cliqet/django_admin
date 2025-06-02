@@ -101,14 +101,17 @@ class DemoModelAdmin(BaseModelAdmin):
     fieldsets = (
         ('Section 1', {
             'fields': (
-                'type', 'color', 'name', 'email', 'ordering', 'range_number',
-                'amount', 'comment', 'is_active'
+                ('type', 'color', 'name', 'email'), 
+                ('ordering', 'range_number', 'amount', 'is_active'), 
+                'comment'
             ),
         }),
         ('Section 2', {
             'fields': (
-                'date', 'time', 'last_log', 'classification', 'permissions',
-                'file', 'image', 'metadata', 'html'
+                ('date', 'time', 'last_log'), 
+                ('classification', 'permissions'),
+                ('file', 'image'), 
+                'metadata', 'html'
             ),
         }),
     )
