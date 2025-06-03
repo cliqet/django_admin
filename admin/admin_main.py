@@ -107,6 +107,9 @@ class BaseCustomInline(CustomTabularInline):
     # Handle the custom route in the frontend
     custom_change_link = ''
 
+    # Whether the inline table has a custom header component
+    table_header = ''
+
     # Override this if you want a custom queryset
     # change_obj is the current record being changed in the detail page
     def get_queryset(self, change_obj):

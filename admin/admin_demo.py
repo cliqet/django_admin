@@ -60,6 +60,7 @@ class DemoModelCustomInline(BaseCustomInline):
     list_display = ['name', 'type', 'color', 'ordering', 'is_active', 'email']
     list_display_links = ['name']
     list_per_page = 5
+    table_header = 'sample_table_header'
 
     # Using the change_obj to show only those that are related to the change object
     def get_queryset(self, change_obj):

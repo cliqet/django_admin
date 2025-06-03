@@ -184,6 +184,7 @@ class AdminCustomInlineSerializer(serializers.Serializer):
     custom_change_link = serializers.CharField()
     list_per_page = serializers.IntegerField()
     class_name = serializers.SerializerMethodField()
+    table_header = serializers.CharField()
 
     def get_class_name(self, obj):
         # Return the class name of the current instance
