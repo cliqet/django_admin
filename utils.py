@@ -60,7 +60,8 @@ def serialize_model_admin(app_label: str, model: Model, model_admin: BaseModelAd
             many=True
         ).data,
         'extra_inlines': model_admin.extra_inlines,
-        'custom_change_link': model_admin.custom_change_link
+        'custom_change_link': model_admin.custom_change_link,
+        'table_header': model_admin.table_header
     }
 
     pk_field = model._meta.pk.name

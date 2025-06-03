@@ -218,6 +218,7 @@ class AdminModelAdminSettingsSerializer(serializers.Serializer):
     table_filters = serializers.ListField(child=AdminTableFilterSerializer())
     extra_inlines = serializers.ListField(child=serializers.CharField())
     custom_change_link = serializers.CharField()
+    table_header = serializers.CharField()
 
 
 class AdminVerifyTokenBodySerializer(serializers.Serializer):

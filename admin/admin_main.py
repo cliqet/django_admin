@@ -61,6 +61,9 @@ class BaseModelAdmin(admin.ModelAdmin):
     # Data is autopopulated when list_filter is not empty
     table_filters = []
 
+    # Name of component to render a custom table header
+    table_header = ''
+
     def set_obj_instance(self, instance):
         self.obj_instance = instance
 

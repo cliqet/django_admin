@@ -57,7 +57,7 @@ class DemoModelCustomInline(BaseCustomInline):
     app_label = 'django_admin'
     model_name = 'demomodel'
     model_name_label = 'DemoModel'
-    list_display = ['name', 'type', 'color', 'ordering', 'is_active', 'email']
+    list_display = ['name', 'type', 'color', 'ordering', 'is_active', 'email', 'date', 'metadata', 'html']
     list_display_links = ['name']
     list_per_page = 5
     table_header = 'sample_table_header'
@@ -99,6 +99,7 @@ class DemoModelAdmin(BaseModelAdmin):
     autocomplete_fields = ['type']
     list_filter = ['color', 'type', 'is_active']
     list_per_page = 5
+    table_header = 'sample_listview_table_header'
     fieldsets = (
         ('Section 1', {
             'fields': (
