@@ -174,6 +174,9 @@ class BlacklistedTokenAdmin(BaseModelAdmin):
             'fields': ('id', 'token',),
         }),
     )
+    list_display = ['id', 'token']
+    list_display_links = ['token']
+    autocomplete_fields = ['token']
     readonly_fields = []
 
 
@@ -183,6 +186,10 @@ class OutstandingTokenAdmin(BaseModelAdmin):
             'fields': ('jti', 'user'),
         }),
     )
+    list_display = ['id', 'jti', 'user']
+    list_display_links = ['jti']
+    search_fields = ['jti', 'user']
+    search_help_text = 'Search by jti or user'
     readonly_fields = []
 # ===============================================================
 
