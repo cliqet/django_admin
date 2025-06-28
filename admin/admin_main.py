@@ -59,19 +59,23 @@ class BaseModelAdmin(admin.ModelAdmin):
     extra_inlines = []
 
     # Data is autopopulated when list_filter is not empty
+    # This is responsible for showing the labels and values needed for filtering 
+    # based on list_filter fields
     table_filters = []
 
     # Name of component to render a custom table header
     table_header = ''
 
+    # The get_model_admin_settings view sets this obj_instance if you need access to the 
+    # instance of the current form
     def set_obj_instance(self, instance):
         self.obj_instance = instance
 
     # This is the source of inlines returned from getting a model admin settings data
-    # You can override this for dynamic generation of custom inlines
     def get_custom_inlines(self):
         return self.custom_inlines
     
+    # You can override this for dynamic generation of custom inlines
     def set_custom_inlines(self, custom_inlines = []):
         if custom_inlines:
             self.custom_inlines = custom_inlines
