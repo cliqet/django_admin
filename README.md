@@ -1,0 +1,2 @@
+### How to use with Custom Django Admin repo
+This app is used for [custom_django_admin](https://github.com/cliqet/custom_django_admin). Create a `django_admin` directory in the `custom_django_admin.src` and clone the contents of this repo there.
