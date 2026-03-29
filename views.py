@@ -273,7 +273,7 @@ def get_model_admin_settings(request, app_label: str, model_name: str, pk: str):
 def get_model_fields_edit(request, app_label: str, model_name: str, pk: str):
     try:
         model = get_model(f'{app_label}.{model_name}')
-        has_permission, response = has_user_permission(request, model, 'edit')
+        has_permission, response = has_user_permission(request, model, 'view')
         if not has_permission:
             return response
 
