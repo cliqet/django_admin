@@ -130,12 +130,12 @@ def get_apps(request):
 
             admin_url: str = (
                 new_model.get('admin_url')[6:-1] 
-                if new_model.get('admin_url')[6:-1] 
+                if new_model.get('admin_url')
                 else ""
             )
             add_url: str = (
                 new_model.get('add_url')[6:-1] 
-                if new_model.get('add_url')[6:-1] 
+                if new_model.get('add_url')
                 else ""
             )
 
