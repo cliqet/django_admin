@@ -107,7 +107,12 @@ def get_apps(request):
         # Whether the app has an override config
         app_override = APP_LIST_CONFIG_OVERRIDE.get(app_label)
 
-        app['app_url'] = f'{DASHBOARD_URL_PREFIX}{app.get('app_url')[6:-1]}'
+        app_url: str = (
+            app.get('app_url')[6:-1]
+            if app.get('app_url')
+            else ""
+        )
+        app['app_url'] = f'{DASHBOARD_URL_PREFIX}{app_url}'
 
         # Check if app should not be included in app list
         if app_override and app_override.get('is_hidden'):
@@ -122,8 +127,20 @@ def get_apps(request):
         for model in new_app.get('models'):
             new_model = model
             model_name = new_model.get('object_name')
-            new_model['admin_url'] = f'{DASHBOARD_URL_PREFIX}{new_model.get('admin_url')[6:-1]}'
-            new_model['add_url'] = f'{DASHBOARD_URL_PREFIX}{new_model.get('add_url')[6:-1]}'
+
+            admin_url: str = (
+                new_model.get('admin_url')[6:-1] 
+                if new_model.get('admin_url')
+                else ""
+            )
+            add_url: str = (
+                new_model.get('add_url')[6:-1] 
+                if new_model.get('add_url')
+                else ""
+            )
+
+            new_model['admin_url'] = f'{DASHBOARD_URL_PREFIX}{admin_url}'
+            new_model['add_url'] = f'{DASHBOARD_URL_PREFIX}{add_url}'
 
             # Check if model in app has a config to override
             model_override = None
@@ -256,7 +273,7 @@ def get_model_admin_settings(request, app_label: str, model_name: str, pk: str):
 def get_model_fields_edit(request, app_label: str, model_name: str, pk: str):
     try:
         model = get_model(f'{app_label}.{model_name}')
-        has_permission, response = has_user_permission(request, model, 'edit')
+        has_permission, response = has_user_permission(request, model, 'view')
         if not has_permission:
             return response
 
@@ -415,7 +432,8 @@ def change_model_record(request, app_label: str, model_name: str, pk: str):
     try:
         model = get_model(f'{app_label}.{model_name}')
 
-        has_permission, response = has_user_permission(request, model, 'edit')
+        has_permission, response = has_user_permission(request, model, 'change')
+
         if not has_permission:
             return response
 
